@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Quiz Website</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <section id="welcome" class="card welcome">
+      <div class="eyebrow">✦ QUICK KNOWLEDGE CHALLENGE</div>
+      <h1>Welcome to <span>Quiz Time!</span></h1>
+      <p>Ready to test what you know? Answer five questions and see your score.</p>
+      <label class="sr-only" for="username">Your name</label>
+      <input id="username" type="text" placeholder="Enter your name" maxlength="30" autocomplete="name">
+      <button id="startBtn" type="button">Start Quiz <span aria-hidden="true">→</span></button>
+      <p class="small-note">5 questions · One answer per question</p>
+    </section>
+
+    <section id="quiz" class="card hidden" aria-live="polite">
+      <div class="quiz-top">
+        <div>
+          <div class="eyebrow">✦ YOUR QUIZ</div>
+          <h1>Let's do this!</h1>
+        </div>
+        <div class="counter" id="counter">01 / 05</div>
+      </div>
+      <div class="progress-track" aria-label="Quiz progress">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+      <p id="progressText" class="progress-text">Question 1 of 5</p>
+      <h2 id="question" class="question"></h2>
+      <div id="options" class="options"></div>
+      <p id="error" class="error" role="alert"></p>
+      <button id="nextBtn" type="button" class="next-btn">Next Question <span aria-hidden="true">→</span></button>
+    </section>
+
+    <section id="result" class="card result hidden" aria-live="polite">
+      <div class="result-icon">🏆</div>
+      <div class="eyebrow">✦ QUIZ COMPLETED</div>
+      <h1>Great effort, <span id="resultName">there</span>!</h1>
+      <p class="result-label">Your final score</p>
+      <div class="score"><span id="score">0</span><small> / 5</small></div>
+      <p id="message" class="result-message"></p>
+      <button id="restartBtn" type="button">Restart Quiz ↻</button>
+    </section>
+  </main>
+  <footer>Made for curious minds <span>✦</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
